@@ -9,7 +9,7 @@ library(leaps)
 library(car)
 
 #reading in the data
-ff <- read.table(file.choose(),header=TRUE)
+ff <- read.table("forestfires.txt",header=TRUE) #change this if your file is called something else
 attach(ff)
 View(ff)
 
@@ -19,6 +19,7 @@ boxplot(area)
 ############################################### CLEANING THE DATA
 
 ff <- ff[,-4] #getting rid of day variable, since we don't expect day of the week to be a valuable predictor
+ff <- ff[area!=0,] #getting rid of instances where the burn area is 0
 
 #defining new season variable
 for (ii in 1:nrow(ff)) {
@@ -47,6 +48,12 @@ vif(lm.add) #it looks ok!
 lm.int <- lm(area~.^2,data=ff) #when including only interaction terms between 2 variables, none are significant! R^2 is really low (0.07)
 summary(lm.int)
 anova(lm.int) #let's not bother with an interaction model...
+
+#log transformation
+boxcox(lm.add) #lambda=0
+ff$area <- log(ff$area)
+lm.logged <- lm(area~., data=ff)
+summary(lm.logged)
 
 ##################################################### CHOOSING A MODEL
 
