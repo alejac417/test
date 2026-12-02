@@ -61,5 +61,7 @@ xmat <- as.matrix(xmat)
 
 
 ##### REMEMBER TO LOG THE AREA VARIABLE LATER
+#yj <- powerTransform(lm.add,family="yjPower") #yeo-johnson bc box-cox won't work bc has to be strictly positive
+#summary(yj) # suggests -0.5 but this also creates undefined values, similar to logging it
 
 
