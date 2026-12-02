@@ -13,9 +13,6 @@ ff <- read.table("forestfires.txt",header=TRUE) #change this if your file is cal
 attach(ff)
 View(ff)
 
-#visualizing the response variable
-boxplot(area)
-
 ############################################### CLEANING THE DATA
 
 ff <- ff[,-4] #getting rid of day variable, since we don't expect day of the week to be a valuable predictor
@@ -54,6 +51,7 @@ boxcox(lm.add) #lambda=0
 ff$area <- log(ff$area)
 lm.logged <- lm(area~., data=ff)
 summary(lm.logged)
+boxplot(ff$area)
 
 ##################################################### CHOOSING A MODEL
 
@@ -65,10 +63,3 @@ xmat <- as.matrix(xmat)
 
 #step(lm.add,direction="both",k=2) #aic
 #step(lm.add,direction="both",k=log(nrow(ff))) #bic
-
-
-##### REMEMBER TO LOG THE AREA VARIABLE LATER
-#yj <- powerTransform(lm.add,family="yjPower") #yeo-johnson bc box-cox won't work bc has to be strictly positive
-#summary(yj) # suggests -0.5 but this also creates undefined values, similar to logging it
-
-
