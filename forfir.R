@@ -42,9 +42,10 @@ summary(lm.add) #the multiple r^2 is so low lol
 vif(lm.add) #it looks ok!
 
 #checking additive vs interaction terms
-plot()
-
-
+#lm.int <- lm(area~X*Y*FFMC*DMC*DC*ISI*temp*RH*wind*rain*season,data=ff) #WARNING: BIG SET,MAY TAKE A WHILE
+#^this includes interactions between multiple variables and overfits but has R2 and adjR2 of nearly 1
+lm.int <- lm(area~.^2,data=ff) #when including only interaction terms between 2 variables, none are significant! R^2 is really low (0.07)
+summary(lm.int)
 
 
 
