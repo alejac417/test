@@ -48,6 +48,17 @@ lm.int <- lm(area~.^2,data=ff) #when including only interaction terms between 2 
 summary(lm.int)
 anova(lm.int) #let's not bother with an interaction model...
 
+##################################################### CHOOSING A MODEL
+
+#considerations: AIC, BIC, Mallow Cp, adjR^2
+
+#Mallow Cp model
+xmat <- as.matrix(xmat)
+#resultcp <- leaps(xmat,yvec,method="Cp") <- doesn't work, fix later
+
+#step(lm.add,direction="both",k=2) #aic
+#step(lm.add,direction="both",k=log(nrow(ff))) #bic
+
 
 ##### REMEMBER TO LOG THE AREA VARIABLE LATER
 
